@@ -1,0 +1,174 @@
+{
+  "info": {
+    "_postman_id": "1d4b397a-3e68-462e-b605-e9b36c5ad506",
+    "name": "CollectionDemo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33423863",
+    "_collection_link": "https://go.postman.co/collection/33423863-1d4b397a-3e68-462e-b605-e9b36c5ad506?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/posts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"userId\": 1,\n    \"title\": \"Learning Postman\",\n    \"body\": \"Understanding HTTP Methods\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/posts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Request",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"userId\": 1,\n    \"title\": \"Learning Postman Again\",\n    \"body\": \"Understanding HTTP Methods Updated\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/posts/10",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts",
+            "10"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Request",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/posts/10",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts",
+            "10"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "console.log(\"Sending Request ...\");"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Status code is in the 2xx range', function () {",
+          "    pm.expect(pm.response.code, 'Expected HTTP status code to be in the 2xx range').to.be.within(200, 299);",
+          "});",
+          "",
+          "pm.test('Response body matches the request\\'s expected shape', function () {",
+          "    let jsonData;",
+          "",
+          "    try {",
+          "        jsonData = pm.response.json();",
+          "    } catch (error) {",
+          "        throw new Error('Response body is not valid JSON: ' + error.message);",
+          "    }",
+          "",
+          "    const method = pm.request.method;",
+          "",
+          "    if (Array.isArray(jsonData)) {",
+          "        pm.expect(jsonData.length, 'Expected array response to not be empty').to.be.greaterThan(0);",
+          "        pm.expect(jsonData[0], 'Expected first array item to be an object').to.be.an('object');",
+          "        pm.expect(jsonData[0], 'Expected first array item to contain an id field').to.have.property('id');",
+          "        pm.expect(jsonData[0].id, 'Expected first array item id to not be null').to.not.equal(null);",
+          "        pm.expect(jsonData[0].id, 'Expected first array item id to not be undefined').to.not.equal(undefined);",
+          "",
+          "        if (typeof jsonData[0].id === 'string') {",
+          "            pm.expect(jsonData[0].id.trim(), 'Expected first array item id to not be an empty string').to.not.equal('');",
+          "        } else {",
+          "            pm.expect(jsonData[0].id, 'Expected first array item id to exist').to.exist;",
+          "        }",
+          "",
+          "        return;",
+          "    }",
+          "",
+          "    pm.expect(jsonData, 'Expected parsed JSON response body').to.be.an('object');",
+          "",
+          "    if (method === 'DELETE') {",
+          "        pm.expect(Object.keys(jsonData).length, 'Expected DELETE response to return a JSON object').to.be.at.least(0);",
+          "        return;",
+          "    }",
+          "",
+          "    pm.expect(jsonData, 'Expected JSON response body to contain an id field').to.have.property('id');",
+          "    pm.expect(jsonData.id, 'Expected id field to not be null').to.not.equal(null);",
+          "    pm.expect(jsonData.id, 'Expected id field to not be undefined').to.not.equal(undefined);",
+          "",
+          "    if (typeof jsonData.id === 'string') {",
+          "        pm.expect(jsonData.id.trim(), 'Expected id field to not be an empty string').to.not.equal('');",
+          "    } else {",
+          "        pm.expect(jsonData.id, 'Expected id field to exist').to.exist;",
+          "    }",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}
